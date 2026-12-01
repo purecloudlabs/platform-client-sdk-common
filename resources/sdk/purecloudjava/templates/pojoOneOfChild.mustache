@@ -31,7 +31,7 @@ public class {{classname}} implements {{vendorExtensions.x-gc-one-of-parent}} {
         //
         // Ideally use required/distinguishing properties from
         // {{classname}}'s OpenAPI schema.
-        if ({{#requiredVars}}node.hasNonNull("{{name}}"){{^-last}} && {{/-last}}{{/requiredVars}}) {
+        if ({{#requiredVars}}node.hasNonNull("{{baseName}}"){{^-last}} && {{/-last}}{{/requiredVars}}) {
             return true;
         }
         return false;
