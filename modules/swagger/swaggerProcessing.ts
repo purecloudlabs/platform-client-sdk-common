@@ -466,6 +466,11 @@ function addExtensions_discriminator(newSwagger: Swagger, codegenLanguage: strin
 			discriminatorParentModel["x-gc-discriminator-property"] = discriminatorPropertyName;
 			// Inside discriminator property
 			discriminatorParentModel.properties[discriminatorPropertyName]["x-gc-is-discriminator-property"] = true;
+            for (let propName in discriminatorParentModel.properties) {
+                if (propName !== discriminatorPropertyName) {
+                    discriminatorParentModel.properties[propName]["x-gc-is-discriminator-parent-property"] = true;
+                }
+            }
 			
 			// Add vendor extensions to children classes
 			for (let childName of discriminatorChildren) {
@@ -478,8 +483,16 @@ function addExtensions_discriminator(newSwagger: Swagger, codegenLanguage: strin
 				// Delete discriminator property (e.g. "type") at children level, if it exists
 				if (discriminatorChildModel.allOf) {
 					for (let allOfElement of discriminatorChildModel.allOf) {
-						if (allOfElement.properties && allOfElement.properties[discriminatorPropertyName]) {
-							delete allOfElement.properties[discriminatorPropertyName];
+						if (allOfElement.properties) {
+                            if (allOfElement.properties[discriminatorPropertyName]) {
+							    delete allOfElement.properties[discriminatorPropertyName];
+                            }
+
+                            for (let propName in discriminatorParentModel.properties) {
+                                if (allOfElement.properties[propName]) {
+                                    delete allOfElement.properties[propName];
+                                }
+                            }
 						}
 					}
 				}

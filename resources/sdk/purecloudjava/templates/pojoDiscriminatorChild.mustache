@@ -45,6 +45,7 @@ public class {{classname}} {{#parent}}extends {{{parent}}}{{/parent}} {{#seriali
    * minimum: {{minimum}}{{/minimum}}{{#maximum}}
    * maximum: {{maximum}}{{/maximum}}
    **/
+   {{#vendorExtensions.x-gc-is-discriminator-parent-property}}@Override{{/vendorExtensions.x-gc-is-discriminator-parent-property}}
   public {{classname}} {{name}}({{{datatypeWithEnum}}} {{name}}) {
     this.{{name}} = {{name}};
     return this;
@@ -53,9 +54,11 @@ public class {{classname}} {{#parent}}extends {{{parent}}}{{/parent}} {{#seriali
   {{vendorExtensions.extraAnnotation}}{{/vendorExtensions.extraAnnotation}}
   @ApiModelProperty({{#example}}example = "{{example}}", {{/example}}{{#required}}required = {{required}}, {{/required}}value = "{{{description}}}")
   @JsonProperty("{{baseName}}")
+  {{#vendorExtensions.x-gc-is-discriminator-parent-property}}@Override{{/vendorExtensions.x-gc-is-discriminator-parent-property}}
   public {{{datatypeWithEnum}}} {{getter}}() {
     return {{name}};
   }{{^isReadOnly}}
+  {{#vendorExtensions.x-gc-is-discriminator-parent-property}}@Override{{/vendorExtensions.x-gc-is-discriminator-parent-property}}
   public void {{setter}}({{{datatypeWithEnum}}} {{name}}) {
     this.{{name}} = {{name}};
   }{{/isReadOnly}}{{/vendorExtensions.x-gc-is-discriminator-property}}
