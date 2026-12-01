@@ -31,14 +31,21 @@
         {{/isEnum}}
         {{/vendorExtensions.x-gc-is-discriminator-property}}
         {{/allVars}}
-    {{#hasRequired}}
+
         /// <summary>
         /// Initializes a new instance of the <see cref="{{classname}}" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected {{classname}}() { }
+        protected {{classname}}() {
+            {{#allVars}}
+{{#vendorExtensions.x-gc-is-discriminator-property}}
+{{^model.vendorExtensions.x-gc-is-outdated-sdk-version}}
+            this.{{name}} = "{{model.vendorExtensions.x-discriminator-value}}";
+{{/model.vendorExtensions.x-gc-is-outdated-sdk-version}}
+{{/vendorExtensions.x-gc-is-discriminator-property}}
+{{/allVars}}
+        }
 
-    {{/hasRequired}}
         /// <summary>
         /// Initializes a new instance of the <see cref="{{classname}}" /> class.
         /// </summary>{{#allVars}}{{^isReadOnly}}{{^vendorExtensions.x-gc-is-discriminator-property}}
@@ -96,7 +103,7 @@
         /// </summary>{{#description}}
         /// <value>{{description}}</value>{{/description}}
         [DataMember(Name="{{baseName}}", EmitDefaultValue={{emitDefaultValue}})]
-        public {{{datatypeWithEnum}}} {{name}} { get; {{#isReadOnly}}private {{/isReadOnly}}set; }
+        public{{#vendorExtensions.x-gc-is-discriminator-parent-property}} override{{/vendorExtensions.x-gc-is-discriminator-parent-property}} {{{datatypeWithEnum}}} {{name}} { get; {{#isReadOnly}}private {{/isReadOnly}}set; }
         {{/isEnum}}
         {{#vendorExtensions.x-gc-is-discriminator-property}}
         {{^model.vendorExtensions.x-gc-is-outdated-sdk-version}}
@@ -106,7 +113,7 @@
         /// <value>{{description}}</value>{{/description}}
         [DataMember(Name="{{baseName}}", EmitDefaultValue={{emitDefaultValue}})]
         [JsonProperty("{{baseName}}")]
-        public {{{datatype}}} {{name}} { get; } = "{{model.vendorExtensions.x-discriminator-value}}";
+        public override {{{datatype}}} {{name}} { get; set; } = "{{model.vendorExtensions.x-discriminator-value}}";
         {{/model.vendorExtensions.x-gc-is-outdated-sdk-version}}
         {{#model.vendorExtensions.x-gc-is-outdated-sdk-version}}
         /// <summary>
@@ -115,7 +122,7 @@
         /// <value>{{description}}</value>{{/description}}
         [DataMember(Name="{{baseName}}", EmitDefaultValue={{emitDefaultValue}})]
         [JsonProperty("{{baseName}}")]
-        public {{{datatype}}} {{name}} { get; {{#isReadOnly}}private {{/isReadOnly}}set; }
+        public override {{{datatype}}} {{name}} { get; {{#isReadOnly}}private {{/isReadOnly}}set; }
         {{/model.vendorExtensions.x-gc-is-outdated-sdk-version}}
         {{/vendorExtensions.x-gc-is-discriminator-property}}
 

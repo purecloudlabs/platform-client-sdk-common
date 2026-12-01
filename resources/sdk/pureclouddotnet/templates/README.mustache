@@ -190,7 +190,7 @@ Console.WriteLine("Access token=" + accessTokenInfo.AccessToken);
 These models are represented as an interface (abstract class) - i.e. the model is one of the class variants which implement this interface.
 
 OneOf Models: {{#apiInfo}}{{#apis}}{{#-first}}{{#vendorExtensions.x-gc-one-of-details}}
-* {{parentName}} (one-of parent) is one of the following classes: {{#childrenNames}}{{.}}{{^-last}}, {{/-last}}{{/childrenNames}}or {{defaultChildName}}
+* {{parentName}} (one-of parent) is one of the following classes: {{#childrenNames}}{{.}}{{^-last}}, {{/-last}}{{/childrenNames}} or {{defaultChildName}}
 {{/vendorExtensions.x-gc-one-of-details}}{{/-first}}{{/apis}}{{/apiInfo}}
 
 The following patterns can be used to determine the concrete type of a one-of value:
@@ -253,7 +253,7 @@ Models with discriminator (polymorphism) have been introduced in the Platform AP
 These models are represented as a parent class (which uses one of its properties as a discriminator) and their children.
 
 Discriminator Models: {{#apiInfo}}{{#apis}}{{#-first}}{{#vendorExtensions.x-gc-discriminator-details}}
-* {{parentName}} is the parent class of the following classes: {{#mapping}}{{name}} ("{{value}}"){{^-last}}, {{/-last}}{{/mapping}}and {{defaultChildName}} (default)
+* {{parentName}} is the parent class of the following classes: {{#mapping}}{{name}} ("{{value}}"){{^-last}}, {{/-last}}{{/mapping}} and {{defaultChildName}} (default)
 {{/vendorExtensions.x-gc-discriminator-details}}{{/-first}}{{/apis}}{{/apiInfo}}
 
 The following patterns can be used to determine the concrete type of the value:
