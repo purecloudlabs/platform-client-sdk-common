@@ -41,27 +41,8 @@ public abstract class {{classname}} {{#parent}}extends {{{parent}}}{{/parent}} {
     }
   }
 
-  {{#vars}}{{^vendorExtensions.x-gc-is-discriminator-property}}{{^isReadOnly}}
-  /**{{#description}}
-   * {{{description}}}{{/description}}{{#minimum}}
-   * minimum: {{minimum}}{{/minimum}}{{#maximum}}
-   * maximum: {{maximum}}{{/maximum}}
-   **/
-  public {{classname}} {{name}}({{{datatypeWithEnum}}} {{name}}) {
-    this.{{name}} = {{name}};
-    return this;
-  }
-  {{/isReadOnly}}{{#vendorExtensions.extraAnnotation}}
-  {{vendorExtensions.extraAnnotation}}{{/vendorExtensions.extraAnnotation}}
-  @ApiModelProperty({{#example}}example = "{{example}}", {{/example}}{{#required}}required = {{required}}, {{/required}}value = "{{{description}}}")
-  @JsonProperty("{{baseName}}")
-  public {{{datatypeWithEnum}}} {{getter}}() {
-    return {{name}};
-  }{{^isReadOnly}}
-  public void {{setter}}({{{datatypeWithEnum}}} {{name}}) {
-    this.{{name}} = {{name}};
-  }{{/isReadOnly}}{{/vendorExtensions.x-gc-is-discriminator-property}}
-  {{#vendorExtensions.x-gc-is-discriminator-property}}{{^isReadOnly}}
+  {{#vars}}
+  {{^isReadOnly}}
   /**{{#description}}
    * {{{description}}}{{/description}}{{#minimum}}
    * minimum: {{minimum}}{{/minimum}}{{#maximum}}
@@ -73,8 +54,9 @@ public abstract class {{classname}} {{#parent}}extends {{{parent}}}{{/parent}} {
   @ApiModelProperty({{#example}}example = "{{example}}", {{/example}}{{#required}}required = {{required}}, {{/required}}value = "{{{description}}}")
   @JsonProperty("{{baseName}}")
   public abstract {{{datatype}}} {{getter}}();{{^isReadOnly}}
-  public abstract void {{setter}}({{{datatype}}} {{name}});{{/isReadOnly}}{{/vendorExtensions.x-gc-is-discriminator-property}}
-
+  public abstract void {{setter}}({{{datatype}}} {{name}});
+  
+  {{/isReadOnly}}
   {{/vars}}
 
   @Override
