@@ -26,10 +26,17 @@
 
 | Name | Type | Description | Notes |
 | ------------ | ------------- | ------------- | ------------- |
+{{^vendorExtensions.x-gc-is-discriminator-child}}
 {{#vars}}
 {{^vendorExtensions.x-gc-ignore-property}}| **{{name}}** | {{^vendorExtensions.x-gc-is-discriminator-property}}{{#isEnum}}[**{{{datatypeWithEnum}}}**](#Enum--{{datatypeWithEnum}}){{/isEnum}}{{^isEnum}}{{#items.isEnum}}[**{{{datatypeWithEnum}}}**](#Enum--{{{items.datatypeWithEnum}}}){{/items.isEnum}}{{^items.isEnum}}{{#isPrimitiveType}}**{{datatype}}**{{/isPrimitiveType}}{{^isPrimitiveType}}[**{{datatype}}**]({{complexType}}){{/isPrimitiveType}}{{/items.isEnum}}{{/isEnum}}{{/vendorExtensions.x-gc-is-discriminator-property}}{{#vendorExtensions.x-gc-is-discriminator-property}}{{#isPrimitiveType}}**{{datatype}}**{{/isPrimitiveType}}{{^isPrimitiveType}}[**{{datatype}}**]({{complexType}}){{/isPrimitiveType}}{{/vendorExtensions.x-gc-is-discriminator-property}} | {{#vendorExtensions.x-gc-is-discriminator-property}}{{#model.vendorExtensions.x-gc-is-discriminator-child}}{{^model.vendorExtensions.x-gc-is-outdated-sdk-version}}Always "{{model.vendorExtensions.x-discriminator-value}}" for this class. {{/model.vendorExtensions.x-gc-is-outdated-sdk-version}}{{/model.vendorExtensions.x-gc-is-discriminator-child}}{{/vendorExtensions.x-gc-is-discriminator-property}}{{{description}}} | {{^required}} [optional]{{/required}}{{#readOnly}} [readonly]{{/readOnly}} |
 {{/vendorExtensions.x-gc-ignore-property}}
 {{/vars}}
+{{/vendorExtensions.x-gc-is-discriminator-child}}
+{{#vendorExtensions.x-gc-is-discriminator-child}}
+{{#allVars}}
+| **{{name}}** | {{^vendorExtensions.x-gc-is-discriminator-property}}{{#isEnum}}[**{{#vendorExtensions.x-gc-is-discriminator-parent-property}}{{{parent}}}.{{/vendorExtensions.x-gc-is-discriminator-parent-property}}{{{datatypeWithEnum}}}**]({{#vendorExtensions.x-gc-is-discriminator-parent-property}}{{{parent}}}{{/vendorExtensions.x-gc-is-discriminator-parent-property}}#Enum--{{datatypeWithEnum}}){{/isEnum}}{{^isEnum}}{{#items.isEnum}}[**{{{datatypeWithEnum}}}**](#Enum--{{{items.datatypeWithEnum}}}){{/items.isEnum}}{{^items.isEnum}}{{#isPrimitiveType}}**{{datatype}}**{{/isPrimitiveType}}{{^isPrimitiveType}}[**{{datatype}}**]({{complexType}}){{/isPrimitiveType}}{{/items.isEnum}}{{/isEnum}}{{/vendorExtensions.x-gc-is-discriminator-property}}{{#vendorExtensions.x-gc-is-discriminator-property}}{{#isPrimitiveType}}**{{datatype}}**{{/isPrimitiveType}}{{^isPrimitiveType}}[**{{datatype}}**]({{complexType}}){{/isPrimitiveType}}{{/vendorExtensions.x-gc-is-discriminator-property}} | {{#vendorExtensions.x-gc-is-discriminator-property}}{{#model.vendorExtensions.x-gc-is-discriminator-child}}{{^model.vendorExtensions.x-gc-is-outdated-sdk-version}}Always "{{model.vendorExtensions.x-discriminator-value}}" for this class. {{/model.vendorExtensions.x-gc-is-outdated-sdk-version}}{{/model.vendorExtensions.x-gc-is-discriminator-child}}{{/vendorExtensions.x-gc-is-discriminator-property}}{{{description}}} | {{^required}} [optional]{{/required}}{{#readOnly}} [readonly]{{/readOnly}} |
+{{/allVars}}
+{{/vendorExtensions.x-gc-is-discriminator-child}}
 {{#vars}}{{^vendorExtensions.x-gc-ignore-property}}{{^vendorExtensions.x-gc-is-discriminator-property}}{{#isEnum}}
 
 ## Enum: {{datatypeWithEnum}}
