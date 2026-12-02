@@ -8,6 +8,7 @@
     {
         {{#allVars}}
         {{^vendorExtensions.x-gc-is-discriminator-property}}
+        {{^vendorExtensions.x-gc-is-discriminator-parent-property}}
         {{#isEnum}}
 {{>modelInnerEnum}}
         {{/isEnum}}
@@ -16,6 +17,7 @@
 {{>modelInnerEnum}}
         {{/items}}
         {{/items.isEnum}}
+        {{/vendorExtensions.x-gc-is-discriminator-parent-property}}
         {{/vendorExtensions.x-gc-is-discriminator-property}}
         {{/allVars}}
         {{#allVars}}
@@ -26,7 +28,7 @@
         /// </summary>{{#description}}
         /// <value>{{{description}}}</value>{{/description}}
         [DataMember(Name="{{baseName}}", EmitDefaultValue={{emitDefaultValue}})]
-        public {{{datatypeWithEnum}}}? {{name}} { get; {{#isReadOnly}}private {{/isReadOnly}}set; }
+        public {{#vendorExtensions.x-gc-is-discriminator-parent-property}}override {{{parent}}}.{{/vendorExtensions.x-gc-is-discriminator-parent-property}}{{{datatypeWithEnum}}}? {{name}} { get; {{#isReadOnly}}private {{/isReadOnly}}set; }
 
         {{/isEnum}}
         {{/vendorExtensions.x-gc-is-discriminator-property}}
@@ -55,7 +57,7 @@
 {{#allVars}}
 {{^isReadOnly}}
 {{^vendorExtensions.x-gc-is-discriminator-property}}
-            {{{datatypeWithEnum}}}{{#isEnum}}?{{/isEnum}} {{name}} = null{{#hasMoreNonReadOnly}}{{^-last}}, {{/-last}}{{/hasMoreNonReadOnly}}
+            {{#vendorExtensions.x-gc-is-discriminator-parent-property}}{{#isEnum}}{{{parent}}}.{{/isEnum}}{{/vendorExtensions.x-gc-is-discriminator-parent-property}}{{{datatypeWithEnum}}}{{#isEnum}}?{{/isEnum}} {{name}} = null{{#hasMoreNonReadOnly}}{{^-last}}, {{/-last}}{{/hasMoreNonReadOnly}}
 {{/vendorExtensions.x-gc-is-discriminator-property}}
 {{#vendorExtensions.x-gc-is-discriminator-property}}
 {{#model.vendorExtensions.x-gc-is-outdated-sdk-version}}
