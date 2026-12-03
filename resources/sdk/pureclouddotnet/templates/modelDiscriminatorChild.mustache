@@ -54,18 +54,20 @@
         /// <param name="{{name}}">{{#description}}{{description}}{{/description}}{{^description}}{{name}}{{/description}}{{#required}} (required){{/required}}{{#defaultValue}} (default to {{defaultValue}}){{/defaultValue}}.</param>{{/vendorExtensions.x-gc-is-discriminator-property}}{{#vendorExtensions.x-gc-is-discriminator-property}}{{#model.vendorExtensions.x-gc-is-outdated-sdk-version}}
         /// <param name="{{name}}">{{#description}}{{description}}{{/description}}{{^description}}{{name}}{{/description}}{{#required}} (required){{/required}}{{#defaultValue}} (default to {{defaultValue}}){{/defaultValue}}.</param>{{/model.vendorExtensions.x-gc-is-outdated-sdk-version}}{{/vendorExtensions.x-gc-is-discriminator-property}}{{/isReadOnly}}{{/allVars}}
         public {{classname}}(
+{{#lambda.removeendcomma}}
 {{#allVars}}
 {{^isReadOnly}}
 {{^vendorExtensions.x-gc-is-discriminator-property}}
-            {{#vendorExtensions.x-gc-is-discriminator-parent-property}}{{#isEnum}}{{{parent}}}.{{/isEnum}}{{/vendorExtensions.x-gc-is-discriminator-parent-property}}{{{datatypeWithEnum}}}{{#isEnum}}?{{/isEnum}} {{name}} = null{{#hasMoreNonReadOnly}}{{^-last}}, {{/-last}}{{/hasMoreNonReadOnly}}
+            {{#vendorExtensions.x-gc-is-discriminator-parent-property}}{{#isEnum}}{{{parent}}}.{{/isEnum}}{{/vendorExtensions.x-gc-is-discriminator-parent-property}}{{{datatypeWithEnum}}}{{#isEnum}}?{{/isEnum}} {{name}} = null{{#hasMoreNonReadOnly}}{{^-last}},{{/-last}}{{/hasMoreNonReadOnly}}
 {{/vendorExtensions.x-gc-is-discriminator-property}}
 {{#vendorExtensions.x-gc-is-discriminator-property}}
 {{#model.vendorExtensions.x-gc-is-outdated-sdk-version}}
-            {{{datatype}}} {{name}} = null{{#hasMoreNonReadOnly}}{{^-last}}, {{/-last}}{{/hasMoreNonReadOnly}}
+            {{{datatype}}} {{name}} = null{{#hasMoreNonReadOnly}}{{^-last}},{{/-last}}{{/hasMoreNonReadOnly}}
 {{/model.vendorExtensions.x-gc-is-outdated-sdk-version}}
 {{/vendorExtensions.x-gc-is-discriminator-property}}
 {{/isReadOnly}}
 {{/allVars}}
+{{/lambda.removeendcomma}}
         )
         {
 {{#allVars}}
