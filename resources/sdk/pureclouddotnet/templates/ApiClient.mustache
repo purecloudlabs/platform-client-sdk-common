@@ -283,7 +283,7 @@ namespace {{packageName}}.Client
 
         private void HandleExpiredAccessToken()
         {
-            if (Monitor.TryEnter(Configuration, 0))
+            if (System.Threading.Monitor.TryEnter(Configuration, 0))
             {
                 try
                 {
@@ -295,18 +295,18 @@ namespace {{packageName}}.Client
                 }
                 finally
                 {
-                    Monitor.Exit(Configuration);
+                    System.Threading.Monitor.Exit(Configuration);
                 }
             }
             else
             {
                 // Abort with error if we have waited the configured time and refresh still isn't complete
-                if (!Monitor.TryEnter(Configuration, TimeSpan.FromSeconds(Configuration.RefreshTokenWaitTime))) {
+                if (!System.Threading.Monitor.TryEnter(Configuration, TimeSpan.FromSeconds(Configuration.RefreshTokenWaitTime))) {
                     throw new ApiException(500, $"Token refresh took longer than {Configuration.RefreshTokenWaitTime} seconds");
                 }
                 else
                 {
-                    Monitor.Exit(Configuration);
+                    System.Threading.Monitor.Exit(Configuration);
                 }
             }
         }
