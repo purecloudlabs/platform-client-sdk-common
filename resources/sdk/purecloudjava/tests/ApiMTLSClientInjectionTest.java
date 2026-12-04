@@ -14,8 +14,8 @@ public class ApiMTLSClientInjectionTest {
     private PureCloudRegionHosts region;
     private String keyStorePath = "../../../resources/sdk/purecloudjava/scripts/mtls-test/clientKeystore.p12";
     private String trustStorePath = "../../../resources/sdk/purecloudjava/scripts/mtls-test/truststore.jks";
-    private String keyStore = "admin";
-    private String trustStore = "apples";
+    private String keyStore = "genesys2026";
+    private String trustStore = "genesys2026";
     private String clientId;
     private String clientSecret;
 
