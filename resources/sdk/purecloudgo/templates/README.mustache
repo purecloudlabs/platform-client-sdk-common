@@ -326,10 +326,8 @@ Every polymorphic model has a fallback variant named `...OutdatedSdkVersion`. It
 A oneOf model is one of several class variants. When the SDK reads JSON, it checks which variants have all their required properties present. If exactly one variant matches, that variant is used. If no variant matches, or more than one matches, the `...OutdatedSdkVersion` variant is used.
 
 OneOf Models: {{#apiInfo}}{{#apis}}{{#-first}}{{#vendorExtensions.x-gc-one-of-details}}
-* {{parentName}} (one-of parent) is one of the following classes: {{#childrenNames}}{{.}}{{^-last}}, {{/-last}}{{/childrenNames}} or {{defaultChildName}}
+* {{#lambda.gocase}}{{parentName}}{{/lambda.gocase}} (one-of parent) is one of the following classes: {{#childrenNames}}{{#lambda.gocase}}{{.}}{{/lambda.gocase}}{{^-last}}, {{/-last}}{{/childrenNames}} or {{#lambda.gocase}}{{defaultChildName}}{{/lambda.gocase}}
 {{/vendorExtensions.x-gc-one-of-details}}{{/-first}}{{/apis}}{{/apiInfo}}
-
-In Go, type names are the model names with only the first letter capitalized (for example `AgenticVirtualAgentStructuredRule` is `Agenticvirtualagentstructuredrule`).
 
 The following patterns can be used to determine the concrete type of a one-of value:
 ```go
@@ -374,7 +372,7 @@ Models with discriminator (polymorphism) have been introduced in the Platform AP
 A discriminator model has a parent and several child variants. One property of the JSON, the discriminator, tells which child it is. When the SDK reads JSON, it looks at the discriminator value and uses the matching child. If the value is unknown, it uses the `...OutdatedSdkVersion` child, which keeps the properties of the parent. If the discriminator property is missing, deserialization returns an error.
 
 Discriminator Models: {{#apiInfo}}{{#apis}}{{#-first}}{{#vendorExtensions.x-gc-discriminator-details}}
-* {{parentName}} is the parent class of the following classes: {{#mapping}}{{name}} ("{{value}}"){{^-last}}, {{/-last}}{{/mapping}} and {{defaultChildName}} (default)
+* {{#lambda.gocase}}{{parentName}}{{/lambda.gocase}} is the parent class of the following classes: {{#mapping}}{{#lambda.gocase}}{{name}}{{/lambda.gocase}} ("{{value}}"){{^-last}}, {{/-last}}{{/mapping}} and {{#lambda.gocase}}{{defaultChildName}}{{/lambda.gocase}} (default)
 {{/vendorExtensions.x-gc-discriminator-details}}{{/-first}}{{/apis}}{{/apiInfo}}
 
 The following patterns can be used to determine the concrete type of the value:
