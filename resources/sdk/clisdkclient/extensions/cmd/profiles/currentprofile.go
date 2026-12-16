@@ -11,7 +11,7 @@ import (
 var currentProfileCmd = &cobra.Command{
 	Use:   "get [profileName]",
 	Short: "Retrieves profile by name. The default profile is returned if no name is provided",
-	Long:  "Retrieves profile by name. The default profile is returned if no name is provided",
+	Long:  "Retrieves profile by name. The default profile is returned if no name is provided. Secrets (client secret, access token, proxy/gateway passwords) are masked unless --show-secrets is set",
 	Args:  cobra.RangeArgs(0, 1),
 
 	Run: func(cmd *cobra.Command, args []string) {
@@ -28,7 +28,7 @@ var currentProfileCmd = &cobra.Command{
 			logger.Fatal(err)
 		}
 
-		utils.Render(config.String())
-
+		warnIfShowingSecrets()
+		utils.Render(profileString(config, showSecrets))
 	},
 }

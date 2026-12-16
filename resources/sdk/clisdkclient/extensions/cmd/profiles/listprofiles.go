@@ -2,7 +2,6 @@ package profiles
 
 import (
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/mypurecloud/platform-client-sdk-cli/build/gc/config"
@@ -11,8 +10,6 @@ import (
 
 	"github.com/spf13/cobra"
 )
-
-var showSecrets bool
 
 var listProfilesCmd = &cobra.Command{
 	Use:   "list",
@@ -26,9 +23,7 @@ var listProfilesCmd = &cobra.Command{
 			logger.Fatal(err)
 		}
 
-		if showSecrets {
-			fmt.Fprintln(os.Stderr, "Warning: --show-secrets is set, secret values are printed in clear text.")
-		}
+		warnIfShowingSecrets()
 		configStrings := make([]string, 0)
 		for _, config := range configs {
 			configStrings = append(configStrings, profileString(&config, showSecrets))
@@ -46,22 +41,6 @@ var listProfilesCmd = &cobra.Command{
 
 		utils.Render(finalJSONString)
 	},
-}
-
-type maskable interface {
-	String() string
-	MaskedString() string
-}
-
-func profileString(c maskable, showSecrets bool) string {
-	if showSecrets {
-		return c.String()
-	}
-	return c.MaskedString()
-}
-
-func init() {
-	listProfilesCmd.Flags().BoolVar(&showSecrets, "show-secrets", false, "Include secrets (client secret, access token, proxy/gateway passwords) in clear text. They are masked by default")
 }
 
 func ListProfileNames() []string {

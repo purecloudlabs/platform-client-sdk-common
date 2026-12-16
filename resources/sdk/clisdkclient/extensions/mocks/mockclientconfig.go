@@ -86,6 +86,10 @@ func (m *MockClientConfig) String() string {
 	return fmt.Sprintf("\n-------------\nProfile Name: %s\nEnvironment: %s\nLogging Enabled: %v\nLog File Path: %s\nClient ID: %s\nClient Secret: %s\nRedirect URI: %s\nSecure Login Enabled: %v\nAccess Token: %s\nAutoPagination Enabled: %v\n--------------\n", m.ProfileName(), m.Environment(), m.LoggingEnabled(), m.LogFilePath(), m.ClientID(), m.ClientSecret(), m.RedirectURI(), m.SecureLoginEnabled(), m.AccessToken(), m.AutoPaginationEnabled())
 }
 
+func (m *MockClientConfig) MaskedString() string {
+	return "\n-------------\nProfile Name: " + m.ProfileName() + "\nClient Secret: ********\nAccess Token: ********\n--------------\n"
+}
+
 func UpdateOAuthToken(_ config.Configuration, oauthTokenData *models.OAuthTokenData) error {
 	UpdatedAccessToken = oauthTokenData.AccessToken
 	return nil

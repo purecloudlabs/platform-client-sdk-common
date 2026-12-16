@@ -29,6 +29,7 @@ type Configuration interface {
 	ProxyConfiguration() string
 	GateWayConfiguration() string
 	fmt.Stringer
+	MaskedString() string
 }
 
 type configuration struct {

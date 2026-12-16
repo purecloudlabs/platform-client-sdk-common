@@ -47,7 +47,7 @@ access_token="OAUTH ACCESS TOKEN"
 
 **Note:** You can setup up multiple profiles.  The default profile is what will be used by the CLI by default.  You can use a different profile by passing in a `-p=profile_name` flag on the CLI.
 
-`gc profiles list` masks secrets (client secret, access token, proxy and gateway passwords) as `********`. Pass `--show-secrets` to print them in clear text.
+`gc profiles list` and `gc profiles get` mask secrets (client secret, access token, proxy and gateway passwords) as `********`. Pass `--show-secrets` to print them in clear text.
 
 ## Environment variables
 
