@@ -47,6 +47,8 @@ access_token="OAUTH ACCESS TOKEN"
 
 **Note:** You can setup up multiple profiles.  The default profile is what will be used by the CLI by default.  You can use a different profile by passing in a `-p=profile_name` flag on the CLI.
 
+`gc profiles list` masks secrets (client secret, access token, proxy and gateway passwords) as `********`. Pass `--show-secrets` to print them in clear text.
+
 ## Environment variables
 
 The following environment variables can be used as overrides or alternatives to their corresponding config file values
