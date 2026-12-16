@@ -29,6 +29,7 @@ type Configuration interface {
 	ProxyConfiguration() string
 	GateWayConfiguration() string
 	fmt.Stringer
+	MaskedString() string
 }
 
 type configuration struct {
@@ -246,12 +247,36 @@ func getGateWayConfig(profileName string) string {
 	}
 }
 
-func (c *configuration) String() string {
-	return fmt.Sprintf(`{"profileName": "%s", "environment": "%s", "logFilePath": "%s", "loggingEnabled": "%v", "grantType": "%s", "clientName": "%s", "clientSecret": "%s", "secureLoginEnabled": "%v", "redirectURI": "%s", "accessToken": "%s", "autoPaginationEnabled": "%v" , "proxyConfiguration" : "%v", "gatewayConfiguration": "%v"}`, c.ProfileName(), c.Environment(), c.LogFilePath(), c.LoggingEnabled(), c.GrantType(), c.ClientID(),
-		c.ClientSecret(), c.SecureLoginEnabled(), c.RedirectURI(), c.AccessToken(), c.AutoPaginationEnabled(), c.proxyString(), c.gateWayString())
+// SecretMask replaces secret values in masked output. It is fixed-length so it leaks nothing about the value.
+const SecretMask = "********"
+
+func maskSecret(value string) string {
+	if value == "" {
+		return ""
+	}
+	return SecretMask
 }
 
-func (c *configuration) proxyString() string {
+// String returns the profile including secret values.
+func (c *configuration) String() string {
+	return c.format(false)
+}
+
+// MaskedString returns the profile with the client secret, access token and proxy/gateway passwords masked.
+func (c *configuration) MaskedString() string {
+	return c.format(true)
+}
+
+func (c *configuration) format(mask bool) string {
+	clientSecret, accessToken := c.ClientSecret(), c.AccessToken()
+	if mask {
+		clientSecret, accessToken = maskSecret(clientSecret), maskSecret(accessToken)
+	}
+	return fmt.Sprintf(`{"profileName": "%s", "environment": "%s", "logFilePath": "%s", "loggingEnabled": "%v", "grantType": "%s", "clientName": "%s", "clientSecret": "%s", "secureLoginEnabled": "%v", "redirectURI": "%s", "accessToken": "%s", "autoPaginationEnabled": "%v" , "proxyConfiguration" : "%v", "gatewayConfiguration": "%v"}`, c.ProfileName(), c.Environment(), c.LogFilePath(), c.LoggingEnabled(), c.GrantType(), c.ClientID(),
+		clientSecret, c.SecureLoginEnabled(), c.RedirectURI(), accessToken, c.AutoPaginationEnabled(), c.proxyString(mask), c.gateWayString(mask))
+}
+
+func (c *configuration) proxyString(mask bool) string {
 	a := c.ProxyConfiguration()
 	var proxyConfig ProxyConfiguration
 	_ = json.Unmarshal([]byte(c.proxyConfiguration), &proxyConfig)
@@ -259,11 +284,15 @@ func (c *configuration) proxyString() string {
 	if a == "" {
 		return ""
 	}
+	password := proxyConfig.Password
+	if mask {
+		password = maskSecret(password)
+	}
 	return fmt.Sprintf(`{protocol: %s, host: %s,  port: %s, userName: %v, password: %s, pathParams: %s}`,
-		proxyConfig.Protocol, proxyConfig.Host, proxyConfig.Port, proxyConfig.UserName, proxyConfig.Password, getPathParams(proxyConfig.PathParams))
+		proxyConfig.Protocol, proxyConfig.Host, proxyConfig.Port, proxyConfig.UserName, password, getPathParams(proxyConfig.PathParams))
 }
 
-func (c *configuration) gateWayString() string {
+func (c *configuration) gateWayString(mask bool) string {
 	a := c.GateWayConfiguration()
 	var gateWayConfig GateWayConfiguration
 	_ = json.Unmarshal([]byte(c.gatewayConfiguration), &gateWayConfig)
@@ -271,8 +300,12 @@ func (c *configuration) gateWayString() string {
 	if a == "" {
 		return ""
 	}
+	password := gateWayConfig.Password
+	if mask {
+		password = maskSecret(password)
+	}
 	return fmt.Sprintf(`{protocol: %s, host: %s,  port: %s, userName: %v, password: %s, pathParams: %s}`,
-		gateWayConfig.Protocol, gateWayConfig.Host, gateWayConfig.Port, gateWayConfig.UserName, gateWayConfig.Password, getPathParams(gateWayConfig.PathParams))
+		gateWayConfig.Protocol, gateWayConfig.Host, gateWayConfig.Port, gateWayConfig.UserName, password, getPathParams(gateWayConfig.PathParams))
 }
 
 func getPathParams(pathParms map[string]string) string {

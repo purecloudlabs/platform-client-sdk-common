@@ -14,7 +14,7 @@ import (
 var listProfilesCmd = &cobra.Command{
 	Use:   "list",
 	Short: "Returns all configured profiles",
-	Long:  "Returns all configured profiles",
+	Long:  "Returns all configured profiles. Secrets (client secret, access token, proxy/gateway passwords) are masked unless --show-secrets is set",
 	Args:  cobra.NoArgs,
 
 	Run: func(cmd *cobra.Command, args []string) {
@@ -23,9 +23,10 @@ var listProfilesCmd = &cobra.Command{
 			logger.Fatal(err)
 		}
 
+		warnIfShowingSecrets()
 		configStrings := make([]string, 0)
 		for _, config := range configs {
-			configStrings = append(configStrings, config.String())
+			configStrings = append(configStrings, profileString(&config, showSecrets))
 		}
 
 		var finalJSONString string
